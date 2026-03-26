@@ -1,0 +1,333 @@
+.fondo-azul {
+    background-color: #7a8f2b; /* Verde olivo del logo */
+}
+
+.fondo-verde {
+    background-color: #1f3c6e; /* Azul del logo */
+}
+
+.sombra {
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+body {
+    background-color: #f4f6f9;
+    scroll-behavior: smooth;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* ============================================
+   PANTALLA DE CARGA
+   ============================================ */
+/* ============================================
+   PANTALLA DE CARGA
+   ============================================ */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(135deg, #7a8f2b 0%, #99b030 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease;
+}
+
+.loading-content {
+    text-align: center;
+    animation: fadeInScale 0.8s ease-out;
+}
+
+.loading-logo {
+    width: 200px;
+    animation: pulse 2s ease-in-out infinite;
+    filter: drop-shadow(0 10px 30px rgba(0,0,0,0.4));
+    margin-bottom: 30px;
+}
+
+.loading-title {
+    color: white;
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.loading-spinner {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.loading-spinner .spinner-grow {
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+.loading-spinner .spinner-grow.text-success {
+    background-color: white !important;
+}
+
+.loading-spinner .spinner-grow.text-primary {
+    background-color: #1f3c6e !important;
+}
+
+.loading-text {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    animation: fadeInOut 2s ease-in-out infinite;
+}
+
+/* Barra de progreso personalizada */
+.progress-bar-custom {
+    width: 300px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #1f3c6e, #2d5a8f);
+    border-radius: 10px;
+    animation: progressLoad 3s ease-out forwards;
+    box-shadow: 0 0 10px rgba(31, 60, 110, 0.8);
+}
+
+/* ============================================
+   ANIMACIONES DE CARGA
+   ============================================ */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeInOut {
+    0%, 100% {
+        opacity: 0.6;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes progressLoad {
+    from {
+        width: 0%;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+/* ============================================
+   ESTILOS DE LA PORTADA
+   ============================================ */
+.portada {
+    background: linear-gradient(135deg, #1f3c6e 0%, #2d5a8f 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.portada::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle at 20% 50%, rgba(122, 143, 43, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(122, 143, 43, 0.1) 0%, transparent 50%);
+}
+
+.portada .container {
+    position: relative;
+    z-index: 1;
+}
+
+.logo-portada {
+    animation: fadeInDown 1s ease-out;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.3));
+}
+
+.portada h1 {
+    animation: fadeInUp 1s ease-out 0.2s backwards;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.portada h2 {
+    animation: fadeInUp 1s ease-out 0.4s backwards;
+    color: #f0f0f0;
+}
+
+.datos-contacto {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 25px;
+    backdrop-filter: blur(10px);
+    animation: fadeIn 1s ease-out 0.6s backwards;
+    display: inline-block;
+}
+
+.datos-contacto p {
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.datos-contacto a {
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.datos-contacto a:hover {
+    color: #7a8f2b !important;
+    text-decoration: underline;
+}
+
+.datos-contacto i {
+    color: #7a8f2b;
+    font-size: 1.2em;
+}
+
+/* Clases en la portada */
+.clases-portada {
+    animation: fadeInUp 1s ease-out 0.8s backwards;
+}
+
+.clase-badge {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    padding: 15px 10px;
+    color: white;
+    font-weight: 500;
+    transition: all 0.3s;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.clase-badge:hover {
+    background: rgba(122, 143, 43, 0.3);
+    border-color: #7a8f2b;
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(122, 143, 43, 0.4);
+}
+
+.clase-badge i {
+    font-size: 1.5em;
+    color: #7a8f2b;
+}
+
+/* ============================================
+   ANIMACIONES GENERALES
+   ============================================ */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+    .loading-logo {
+        width: 150px;
+    }
+    
+    .loading-title {
+        font-size: 1.4rem;
+    }
+    
+    .progress-bar-custom {
+        width: 250px;
+    }
+    
+    .portada h1 {
+        font-size: 2rem;
+    }
+    
+    .datos-contacto {
+        padding: 20px;
+    }
+    
+    .clase-badge {
+        padding: 12px 8px;
+        font-size: 0.9em;
+    }
+}
+.plan-semana-item {
+    background: #f8f9fa;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 12px;
+    transition: all 0.3s;
+}
+
+.plan-semana-item:hover {
+    background: #ffffff;
+    border-color: #7a8f2b;
+    box-shadow: 0 2px 8px rgba(122, 143, 43, 0.2);
+    transform: translateY(-2px);
+}
+
+.plan-semana-item p {
+    color: #333;
+}
